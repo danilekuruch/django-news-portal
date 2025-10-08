@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+</head>
+<body>
+<h2>Hyper news</h2>
+<ul>
+    {% for created_date, article_group in article_groups.items %}
+    <li>
+        <h4>{{ created_date }}</h4>
+        <ul>
+            {% for article in article_group %}
+            <li><a href="/news/{{ article.link }}/">{{ article.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </li>
+    {% endfor %}
+</ul>
+<a href="/news/create/">Create</a>
+<form method="get" action="{% url 'home' %}">
+    <label for="q">Title</label>
+    <input type="text" name="q" id="q" placeholder="Enter title">
+    <button type="submit">Search</button>
+</form>
+</body>
+</html>
